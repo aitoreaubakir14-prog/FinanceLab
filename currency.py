@@ -3,6 +3,7 @@ from enum import Enum
 
 class Currency(Enum):
     KZT = "₸"
+    EUR = "€"
 
 
 def format_money(amount, currency):
