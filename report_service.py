@@ -2,7 +2,12 @@ def total(expenses):
     return sum(e.amount for e in expenses)
 
 
-# айлық есеп
+def monthly_report(expenses):
+    result = {}
+    for e in expenses:
+        month = e.date[:7]
+        result[month] = result.get(month, 0) + e.amount
+    return result
 
 
 def count(expenses):
