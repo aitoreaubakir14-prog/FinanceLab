@@ -13,4 +13,8 @@ def is_empty(expenses):
     return not expenses
 
 
-# санат есебі
+def category_report(expenses):
+    result = {}
+    for e in expenses:
+        result[e.category] = result.get(e.category, 0) + e.amount
+    return result
