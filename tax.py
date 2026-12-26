@@ -1,1 +1,1 @@
-TAX_RATE = 0.12
+TAX_RATE = 0.16
