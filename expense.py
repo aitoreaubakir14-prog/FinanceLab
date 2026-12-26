@@ -10,4 +10,6 @@ class Expense:
         return self._amount
 
     def set_amount(self, value):
+        if value < 0:
+            raise ValueError("Сома теріс болмайды")
         self._amount = value
