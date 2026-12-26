@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Шығындар есебі</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:"Segoe UI",sans-serif;background:#0f172a;color:#e2e8f0;padding:24px}
+main{max-width:640px;margin:auto;display:grid;gap:16px}.card{background:#1e293b;border-radius:16px;padding:20px;display:grid;gap:10px}
+input,select,button{padding:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:15px}
+button{background:#10b981;border:0;cursor:pointer}table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid #334155}
+td:last-child{text-align:right}a{color:#34d399}.big{font-size:32px;color:#34d399}.error{color:#f87171}
+</style></head>
+<body><main>
+<h1>💰 Шығындар есебі</h1>
+{% if not user %}
+<form class="card" method="post">
+  <input name="login" placeholder="Логин" required>
+  <input name="password" type="password" placeholder="Құпиясөз (кемінде 6)" required>
+  <p class="error">{{ error }}</p>
+  <button name="action" value="login">Кіру</button>
+  <button name="action" value="register">Тіркелу</button>
+</form>
+{% else %}
+<p>{{ user }} · <a href="/logout">Шығу</a></p>
+<div class="card"><span>Жалпы шығын</span><b class="big">{{ total }}</b><span>Салық {{ rate }}%: {{ tax }}</span></div>
+<form class="card" method="post">
+  <select name="category"><option>Тамақ</option><option>Көлік</option><option>Оқу</option><option>Басқа</option></select>
+  <input name="amount" type="number" step="any" placeholder="Сома" required>
+  <button>Шығын қосу</button><p class="error">{{ error }}</p>
+</form>
+<div class="card"><h3>Санат бойынша</h3><table>{% for k, v in categories.items() %}<tr><td>{{ k }}</td><td>{{ v }} ₸</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Ай бойынша</h3><table>{% for k, v in months.items() %}<tr><td>{{ k }}</td><td>{{ v }} ₸</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Шығындар</h3><table>{% for e in expenses %}<tr><td>{{ e.date }} · {{ e.category }}</td><td>{{ e.amount }} ₸</td></tr>{% endfor %}</table></div>
+{% endif %}
+</main></body></html>
